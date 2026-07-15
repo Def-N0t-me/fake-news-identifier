@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fake News Identifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header">
+      <div class="header-badge">📰 Rule-Based &middot; No Machine Learning</div>
+      <h1 class="title">Fake News Identifier</h1>
+      <p class="subtitle">
+        Paste a headline and article below. Every verdict is explained —
+        no black boxes, no guessing.
+      </p>
+    </header>
+
+    <!-- ===================== MAIN LAYOUT ===================== -->
+    <main class="layout">
+
+      <!-- -------- INPUT CARD -------- -->
+      <section class="card input-card">
+        <form id="analyzeForm">
+
+          <div class="field">
+            <label for="headline">Headline</label>
+            <input
+              type="text"
+              id="headline"
+              name="headline"
+              placeholder="e.g. Local council approves new park budget"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="article">Article text</label>
+              <span class="char-counter" id="charCounter">0 characters</span>
+            </div>
+            <textarea
+              id="article"
+              name="article"
+              rows="10"
+              placeholder="Paste the full news article here..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="source">Source <span class="optional-tag">(optional)</span></label>
+            <input
+              type="text"
+              id="source"
+              name="source"
+              placeholder="e.g. Reuters, BBC, or a website name"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="btn btn-primary" id="analyzeBtn">
+              <span class="btn-label">Analyze Article</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="resetBtn">
+              Reset
+            </button>
+          </div>
+
+          <!-- Progress bar shown while the "analysis" is running -->
+          <div class="progress-wrap" id="progressWrap" hidden>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-label" id="progressLabel">Reading headline...</p>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- -------- RESULT CARD -------- -->
+      <section class="card result-card" id="resultCard" hidden>
+
+        <div class="result-top">
+          <div class="gauge" id="gauge">
+            <svg viewBox="0 0 120 120" class="gauge-svg">
+              <circle cx="60" cy="60" r="52" class="gauge-track" />
+              <circle cx="60" cy="60" r="52" class="gauge-value" id="gaugeValue" />
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-percent" id="confidenceValue">0%</span>
+              <span class="gauge-caption">confidence</span>
+            </div>
+          </div>
+
+          <div class="result-text">
+            <span class="result-label">Result</span>
+            <h2 class="result-verdict" id="verdictText">—</h2>
+          </div>
+        </div>
+
+        <div class="reasons">
+          <h3>Reasons</h3>
+          <ul id="reasonsList"></ul>
+        </div>
+
+      </section>
+
+      <!-- -------- EMPTY STATE (shown before first analysis) -------- -->
+      <section class="card empty-card" id="emptyCard">
+        <div class="empty-icon">🔍</div>
+        <h3>No analysis yet</h3>
+        <p>Fill in the article on the left and click <strong>Analyze Article</strong> to see a verdict, confidence score, and the reasons behind it.</p>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      Built for educational purposes &middot; Rule-based heuristics, not a fact-checker.
+    </footer>
+
+  </div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
